@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#07080b" />
+<meta name="description" content="Incognito Gaming Lounge — Play | Chill | Compete. SCO 62–63, Sector 17A, Chandigarh." />
+<title>Incognito Gaming Lounge — Chandigarh</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ============ THEME — change colors / fonts here ============ */
+:root{--bg:#07080b;--panel:#0d0f14;--text:#eceef2;--muted:#8d929e;--orange:#f07818;--line:rgba(255,255,255,.09);
+--display:'Barlow Condensed','Arial Narrow',sans-serif;--body:'Inter',system-ui,sans-serif;--ease:cubic-bezier(.2,.7,.2,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--body);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}button,input,select{font:inherit;color:inherit}
+img{display:block}
+.wrap{width:min(1280px,calc(100% - 56px));margin:auto}
+.noise{position:fixed;inset:0;z-index:50;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+#prog{position:fixed;top:0;left:0;height:2px;width:100%;background:var(--orange);transform:scaleX(0);transform-origin:left;z-index:70}
+
+/* ============ TYPE + BUTTONS ============ */
+.eyebrow{font-size:11px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--orange)}
+h2{font-family:var(--display);font-weight:800;font-size:clamp(44px,6.2vw,96px);line-height:.92;text-transform:uppercase;letter-spacing:-.5px}
+h2 em{font-style:normal;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.8)}
+.btn{display:inline-flex;align-items:center;gap:14px;padding:17px 28px;font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;border:1px solid transparent;position:relative;overflow:hidden;cursor:pointer;transition:background .3s,border-color .3s,color .3s}
+.btn span{transition:transform .3s var(--ease)}.btn:hover span{transform:translateX(5px)}
+.solid{background:var(--orange);color:#0a0a0a}.solid:hover{background:#ff9238}
+.ghost{border-color:rgba(255,255,255,.3)}.ghost:hover{border-color:var(--orange);background:rgba(240,120,24,.1)}
+[data-r]{opacity:0;transform:translateY(34px);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:var(--d,0s)}
+[data-r].in{opacity:1;transform:none}
+
+/* ============ HEADER ============ */
+header{position:fixed;top:0;left:0;width:100%;z-index:60;padding:18px 0;transition:transform .5s var(--ease),background .4s,padding .4s}
+header.solid-bg{background:rgba(7,8,11,.88);backdrop-filter:blur(16px);border-bottom:1px solid var(--line);padding:10px 0}
+header.hide{transform:translateY(-100%)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand-logo{width:60px;height:60px;object-fit:contain;transition:transform .4s var(--ease)}
+.brand:hover .brand-logo{transform:scale(1.07)}
+.links{display:flex;gap:38px;font-size:12px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:#cfd2da}
+.links a{position:relative;padding:6px 0;transition:color .25s}
+.links a:after{content:"";position:absolute;left:0;bottom:0;height:1px;width:100%;background:var(--orange);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
+.links a:hover,.links a.active{color:#fff}.links a:hover:after,.links a.active:after{transform:scaleX(1)}
+.nav .btn{padding:13px 22px}
+.burger{display:none;background:none;border:1px solid var(--line);width:44px;height:44px;font-size:18px;cursor:pointer}
+
+/* ============ HERO ============ */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;background:#05060a}
+.hero-art{position:absolute;inset:-3%;transition:translate .5s ease-out}
+.hero-art img{width:100%;height:100%;object-fit:cover;object-position:70% 50%;animation:kb 24s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1.04)}to{transform:scale(1.14) translate(-1.5%,1%)}}
+.hero-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,8,11,.94) 0%,rgba(7,8,11,.7) 38%,rgba(7,8,11,.05) 75%),linear-gradient(0deg,var(--bg) 0%,transparent 38%)}
+.hero-spot{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle 420px at var(--mx,70%) var(--my,45%),transparent 0%,rgba(0,0,0,.5) 100%)}
+.hero-inner{position:relative;z-index:2;padding:150px 0 120px;max-width:1280px}
+.hero h1{font-family:var(--display);font-weight:800;font-size:clamp(58px,9.4vw,152px);line-height:.88;text-transform:uppercase;letter-spacing:-1px;margin:26px 0 28px}
+.ln{display:block;overflow:hidden;padding-bottom:.06em}
+.ln>span{display:block;transform:translateY(108%);animation:ln 1.1s var(--ease) forwards}
+.ln:nth-child(2)>span{animation-delay:.14s;color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.88)}
+@keyframes ln{to{transform:none}}
+.hero .eyebrow,.lead,.actions{opacity:0;animation:fadeUp 1s var(--ease) .5s forwards}
+.lead{max-width:470px;color:#b9bdc8;font-size:16px;line-height:1.75;animation-delay:.65s!important}
+.actions{display:flex;gap:16px;flex-wrap:wrap;margin-top:38px;animation-delay:.8s!important}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.hero-foot{position:absolute;z-index:2;left:0;right:0;bottom:0;border-top:1px solid var(--line);background:rgba(7,8,11,.55);backdrop-filter:blur(8px)}
+.hero-foot .wrap{display:flex;justify-content:space-between;gap:20px;padding:18px 0;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#a3a8b4}
+.hero-foot b{color:#fff;font-weight:600}
+.scrolldot{display:flex;align-items:center;gap:12px}.scrolldot:before{content:"";width:1px;height:26px;background:linear-gradient(var(--orange),transparent);animation:cue 1.8s ease-in-out infinite}
+@keyframes cue{50%{transform:translateY(7px)}}
+
+/* ============ MARQUEE ============ */
+.marquee{border-bottom:1px solid var(--line);overflow:hidden;padding:20px 0;background:var(--bg)}
+.track{display:flex;width:max-content;animation:mq 34s linear infinite}
+.track span{font-family:var(--display);font-weight:700;font-size:30px;letter-spacing:.14em;text-transform:uppercase;margin:0 26px;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.35)}
+.track b{color:var(--orange);font-size:22px;align-self:center}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* ============ SECTIONS ============ */
+section.s{padding:130px 0;position:relative}
+.sec-head{display:grid;grid-template-columns:1fr 340px;gap:40px;align-items:end;margin-bottom:56px}
+.sec-head .eyebrow{display:flex;align-items:center;gap:14px;margin-bottom:20px}
+.sec-head .eyebrow:before{content:"";width:34px;height:1px;background:var(--orange)}
+.sec-head p{color:var(--muted);font-size:14px;line-height:1.8}
+
+/* Pillars: expanding panels */
+.pillars{display:flex;gap:8px;height:640px}
+.pillar{position:relative;flex:1;overflow:hidden;cursor:pointer;border:1px solid var(--line);transition:flex .8s var(--ease)}
+.pillar.active{flex:3.4}
+.pillar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.55) saturate(.9);transition:transform 1.2s var(--ease),filter .8s}
+.pillar.active img{filter:brightness(.9) saturate(1.05);transform:scale(1.05)}
+.pillar:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(7,8,11,.92),transparent 60%)}
+.p-no{position:absolute;z-index:2;top:22px;left:24px;font-family:var(--display);font-size:18px;letter-spacing:.14em;color:rgba(255,255,255,.7)}
+.p-vert{position:absolute;z-index:2;bottom:28px;left:26px;font-family:var(--display);font-weight:800;font-size:46px;text-transform:uppercase;writing-mode:vertical-rl;transform:rotate(180deg);transition:opacity .4s}
+.pillar.active .p-vert{opacity:0}
+.p-body{position:absolute;z-index:2;left:34px;right:34px;bottom:34px;opacity:0;transform:translateY(24px);transition:opacity .6s var(--ease) .2s,transform .6s var(--ease) .2s}
+.pillar.active .p-body{opacity:1;transform:none}
+.p-body h3{font-family:var(--display);font-weight:800;font-size:clamp(54px,6vw,92px);line-height:.9;text-transform:uppercase}
+.p-body p{max-width:380px;color:#c4c8d2;font-size:14px;line-height:1.75;margin-top:14px}
+.p-body i{display:block;width:44px;height:2px;background:var(--orange);margin-bottom:18px}
+
+/* Playstyles: list + preview */
+.styles{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:start}
+.style-list{list-style:none;border-top:1px solid var(--line)}
+.style-list li{display:grid;grid-template-columns:56px 1fr 24px;gap:12px;align-items:center;padding:30px 0 30px 18px;border-bottom:1px solid var(--line);position:relative;cursor:pointer;transition:padding .45s var(--ease),background .3s}
+.style-list li:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--orange);transform:scaleY(0);transition:transform .45s var(--ease)}
+.style-list li.active{padding-left:34px;background:linear-gradient(90deg,rgba(240,120,24,.1),transparent)}.style-list li.active:before{transform:scaleY(1)}
+.style-list .n{font-family:var(--display);font-size:20px;color:var(--muted);letter-spacing:.1em}
+.style-list h3{font-family:var(--display);font-weight:700;font-size:clamp(30px,3.4vw,50px);text-transform:uppercase;line-height:1}
+.style-list p{color:var(--muted);font-size:13px;margin-top:6px;transition:color .3s}.style-list li.active p{color:var(--orange)}
+.style-list .ar{color:var(--orange);opacity:0;transform:translateX(-10px);transition:.35s}.style-list li.active .ar{opacity:1;transform:none}
+.style-view{position:sticky;top:110px;aspect-ratio:4/5;overflow:hidden;border:1px solid var(--line)}
+.style-view img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.08);transition:opacity .7s,transform 1.4s var(--ease)}
+.style-view img.active{opacity:1;transform:none}
+.style-view:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(7,8,11,.55),transparent 45%);pointer-events:none}
+.note{margin-top:26px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#5f6471}
+.style-thumb{display:none}
+
+/* Community statement */
+.crowd{position:relative;overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:150px 0}
+.crowd-bg{position:absolute;inset:0}.crowd-bg img{width:100%;height:100%;object-fit:cover;opacity:.45}
+.crowd-bg:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--bg),rgba(7,8,11,.55) 35%,rgba(7,8,11,.55) 65%,var(--bg))}
+.crowd .wrap{position:relative;z-index:2}
+.crowd h2{font-size:clamp(56px,10vw,170px);max-width:1100px}
+.points{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:70px;border-top:1px solid var(--line)}
+.point{padding:28px 28px 0 0;border-right:1px solid var(--line)}.point+.point{padding-left:28px}.point:last-child{border:0}
+.point b{font-family:var(--display);font-size:40px;color:var(--orange);font-weight:700}
+.point p{font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin-top:6px}
+.crowd .copy{max-width:520px;color:#b3b8c4;font-size:15px;line-height:1.85;margin-top:30px}
+
+/* Gallery */
+.gal{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:210px;gap:10px}
+.tile{position:relative;overflow:hidden;cursor:zoom-in;border:1px solid var(--line)}
+.tile img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s var(--ease),filter .6s;filter:brightness(.85)}
+.tile:hover img{transform:scale(1.07);filter:brightness(1.05)}
+.tile:after{content:attr(data-cap);position:absolute;left:0;right:0;bottom:0;padding:44px 20px 18px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;background:linear-gradient(transparent,rgba(0,0,0,.8));opacity:0;transform:translateY(10px);transition:.4s var(--ease)}
+.tile:hover:after{opacity:1;transform:none}
+.t1{grid-column:span 7;grid-row:span 2}.t2{grid-column:span 5;grid-row:span 2}.t3,.t4,.t5{grid-column:span 4;grid-row:span 2}
+#lightbox{position:fixed;inset:0;z-index:150;background:rgba(5,6,10,.95);display:flex;align-items:center;justify-content:center;padding:24px;opacity:0;visibility:hidden;transition:.35s;cursor:zoom-out}
+#lightbox.show{opacity:1;visibility:visible}#lightbox img{max-width:100%;max-height:90vh;border:1px solid var(--line)}
+
+/* Booking */
+.book{position:relative;overflow:hidden;border-top:1px solid var(--line)}
+.book-bg{position:absolute;inset:0}.book-bg img{width:100%;height:100%;object-fit:cover;opacity:.3}
+.book-bg:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--bg) 20%,rgba(7,8,11,.6))}
+.book .wrap{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.book h2{margin:20px 0 24px}
+.book .copy{color:#b3b8c4;font-size:15px;line-height:1.85;max-width:430px}
+.info{margin-top:36px;display:grid;gap:22px;max-width:430px}
+.info div{border-top:1px solid var(--line);padding-top:16px;font-size:13px;color:#cfd2da;line-height:1.7}
+.info small{display:block;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--orange);margin-bottom:5px}
+.info a{border-bottom:1px solid var(--orange)}
+form{background:rgba(13,15,20,.82);backdrop-filter:blur(14px);border:1px solid var(--line);padding:40px;display:grid;grid-template-columns:1fr 1fr;gap:26px 22px}
+form h3{grid-column:span 2;font-family:var(--display);font-weight:700;font-size:30px;text-transform:uppercase;letter-spacing:.04em}
+label{display:block;font-size:10px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+input,select{width:100%;background:transparent;border:0;border-bottom:1px solid rgba(255,255,255,.25);padding:10px 0;font-size:15px;outline:none;transition:border-color .3s;color-scheme:dark;border-radius:0}
+input:focus,select:focus{border-color:var(--orange)}select option{background:#0d0f14}
+form .full{grid-column:span 2}form .btn{grid-column:span 2;justify-content:center}
+
+footer{border-top:1px solid var(--line);padding:56px 0 28px;background:#05060a}
+.f-top{display:flex;justify-content:space-between;align-items:center;gap:30px;padding-bottom:40px}
+.f-top .brand-logo{width:110px;height:110px}
+.f-top p{max-width:300px;font-size:13px;line-height:1.8;color:var(--muted);text-align:right}
+.f-bot{border-top:1px solid var(--line);padding-top:22px;display:flex;justify-content:space-between;gap:12px;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#5f6471}
+
+/* ============ RESPONSIVE ============ */
+@media(max-width:960px){
+ .sec-head{grid-template-columns:1fr;gap:20px}
+ .styles{grid-template-columns:1fr}.style-view{display:none}
+ .style-thumb{display:block;grid-column:1/-1;margin-top:18px;aspect-ratio:16/9;object-fit:cover;width:100%;border:1px solid var(--line)}
+ .style-list li{grid-template-columns:44px 1fr 0;padding-left:0}.style-list li.active{padding-left:14px}.style-list .ar{display:none}
+ .style-list li .txt{grid-column:2}
+ .book .wrap{grid-template-columns:1fr;gap:50px}
+}
+@media(max-width:760px){
+ .wrap{width:calc(100% - 36px)}
+ header .btn{display:none}.burger{display:block}
+ .links{position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:rgba(7,8,11,.97);border-bottom:1px solid var(--line);max-height:0;overflow:hidden;transition:max-height .5s var(--ease)}
+ .links.open{max-height:320px}.links a{padding:18px 24px;border-top:1px solid var(--line)}.links a:after{display:none}
+ .hero-art img{object-position:76% 50%}.hero-shade{background:linear-gradient(0deg,rgba(7,8,11,.96) 5%,rgba(7,8,11,.55) 55%,rgba(7,8,11,.25))}
+ .hero-inner{padding:130px 0 110px}.hero-foot .wrap{font-size:9px}.scrolldot{display:none}
+ section.s{padding:84px 0}
+ .pillars{flex-direction:column;height:auto}.pillar,.pillar.active{flex:none;height:340px}.pillar .p-vert{display:none}.pillar .p-body{opacity:1;transform:none}.pillar img{filter:brightness(.8)}
+ .p-body{left:22px;right:22px;bottom:24px}.p-body h3{font-size:54px}
+ .crowd{padding:100px 0}.points{grid-template-columns:1fr}.point,.point+.point{padding:22px 0;border-right:0;border-bottom:1px solid var(--line)}
+ .gal{grid-template-columns:1fr 1fr;grid-auto-rows:170px}.t1,.t2,.t3,.t4,.t5{grid-column:span 1;grid-row:span 1}.t1{grid-column:span 2;grid-row:span 2}
+ form{grid-template-columns:1fr;padding:26px}form h3,form .full,form .btn{grid-column:auto}
+ .f-top{flex-direction:column;align-items:flex-start}.f-top p{text-align:left}.f-bot{flex-direction:column}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.ln>span{transform:none}.hero .eyebrow,.lead,.actions{opacity:1}[data-r]{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="noise"></div><div id="prog"></div>
+
+<header id="hdr"><div class="wrap nav">
+  <a class="brand" href="#home" aria-label="Incognito Gaming home"><img class="brand-logo" alt="Incognito Gaming Lounge logo"></a>
+  <nav class="links" id="links"><a href="#experience">Experience</a><a href="#playstyles">Playstyles</a><a href="#community">Community</a><a href="#gallery">Gallery</a><a href="#book">Visit</a></nav>
+  <a class="btn solid" href="#book">Book a session <span>→</span></a><button class="burger" id="burger" aria-label="Menu">☰</button>
+</div></header>
+
+<main>
+<!-- ============ HERO ============ -->
+<section class="hero" id="home">
+  <div class="hero-art" id="heroArt"><img id="heroImg" alt="A player at a high-end gaming rig in a dark lounge"></div>
+  <div class="hero-shade"></div><div class="hero-spot" id="spot"></div>
+  <div class="wrap hero-inner">
+    <p class="eyebrow">Gaming Lounge · Sector 17A, Chandigarh</p>
+    <h1><span class="ln"><span>Stay incognito.</span></span><span class="ln"><span>Play like it counts.</span></span></h1>
+    <p class="lead">Play your way. Chill with your squad. Compete for the win. A gaming lounge built for serious sessions in the heart of Chandigarh.</p>
+    <div class="actions"><a class="btn solid" href="#book">Book a session <span>→</span></a><a class="btn ghost" href="#experience">Explore the lounge</a></div>
+  </div>
+  <div class="hero-foot"><div class="wrap"><span><b>Play | Chill | Compete</b></span><span>SCO 62–63, Sector 17A</span><span class="scrolldot">Scroll</span></div></div>
+</section>
+
+<div class="marquee"><div class="track" id="track"></div></div>
+
+<!-- ============ EXPERIENCE ============ -->
+<section class="s" id="experience"><div class="wrap">
+  <div class="sec-head"><div data-r><p class="eyebrow">01 — The experience</p><h2>Not just<br><em>playing.</em></h2></div><p data-r style="--d:.1s">A space to escape the everyday, challenge your friends and make every session count. Your game. Your people. Your zone.</p></div>
+  <div class="pillars" id="pillars" data-r></div>
+</div></section>
+
+<!-- ============ PLAYSTYLES ============ -->
+<section class="s" id="playstyles" style="padding-top:20px"><div class="wrap">
+  <div class="sec-head"><div data-r><p class="eyebrow">02 — Choose your battlefield</p><h2>Pick your<br><em>playstyle.</em></h2></div><p data-r style="--d:.1s">From all-out competition to story-driven worlds, there's always another challenge waiting.</p></div>
+  <div class="styles" data-r>
+    <ul class="style-list" id="styleList"></ul>
+    <div class="style-view" id="styleView"></div>
+  </div>
+  <p class="note">Demo preview · Game titles and availability to be confirmed by the lounge.</p>
+</div></section>
+
+<!-- ============ COMMUNITY ============ -->
+<section class="crowd" id="community">
+  <div class="crowd-bg"><img id="crowdImg" alt=""></div>
+  <div class="wrap">
+    <p class="eyebrow" data-r>03 — The people</p>
+    <h2 data-r style="margin-top:20px;--d:.1s">Good games.<br><em>Better company.</em></h2>
+    <p class="copy" data-r style="--d:.2s">Bring your crew, meet your rivals and turn an ordinary day into a story worth telling. Whether it's a quick match or a full squad session, the best part is who you play with.</p>
+    <div class="points" data-r style="--d:.3s"><div class="point"><b>01</b><p>Bring your squad</p></div><div class="point"><b>02</b><p>Find your rivals</p></div><div class="point"><b>03</b><p>Make memories</p></div></div>
+  </div>
+</section>
+
+<!-- ============ GALLERY ============ -->
+<section class="s" id="gallery"><div class="wrap">
+  <div class="sec-head"><div data-r><p class="eyebrow">04 — Inside the zone</p><h2>See the<br><em>energy.</em></h2></div><p data-r style="--d:.1s">A preview of the atmosphere. Demo artwork will be replaced with real Incognito Gaming photography. Select an image to enlarge.</p></div>
+  <div class="gal" id="gal" data-r></div>
+</div></section>
+
+<!-- ============ BOOKING ============ -->
+<section class="s book" id="book">
+  <div class="book-bg"><img id="bookImg" alt=""></div>
+  <div class="wrap">
+    <div data-r>
+      <p class="eyebrow">05 — Visit &amp; book</p><h2>Reserve your<br><em>session.</em></h2>
+      <p class="copy">Round up your squad and get in touch to plan your next gaming session at Incognito Gaming, Chandigarh.</p>
+      <div class="info"><div><small>Address</small>1st Floor, SCO 62–63, Sector 17A, Chandigarh<br><a id="dir" target="_blank" rel="noopener noreferrer">Get directions</a></div><div><small>WhatsApp</small><a id="waLink" target="_blank" rel="noopener noreferrer">Message the lounge</a></div></div>
+    </div>
+    <form id="form" data-r style="--d:.15s">
+      <h3>Booking enquiry</h3>
+      <div><label for="fn">Name</label><input id="fn" required></div>
+      <div><label for="fp">Players</label><select id="fp"></select></div>
+      <div><label for="fd">Date</label><input id="fd" type="date" required></div>
+      <div><label for="ft">Time</label><input id="ft" type="time" required></div>
+      <div class="full"><label for="fg">Game / platform (optional)</label><input id="fg" placeholder="Anything you'd like to play"></div>
+      <button class="btn solid" type="submit">Send on WhatsApp <span>→</span></button>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">
+  <div class="f-top"><a class="brand" href="#home"><img class="brand-logo" alt="Incognito Gaming Lounge logo"></a><p>PLAY | CHILL | COMPETE. A gaming lounge built for squads, rivalries and unforgettable sessions.</p></div>
+  <div class="f-bot"><span>© 2026 Incognito Gaming · Unofficial demo concept</span><span>1st Floor, SCO 62–63, Sector 17A, Chandigarh</span></div>
+</div></footer>
+<div id="lightbox"><img alt=""></div>
+
+<script>
+/* =====================================================================
+   EDIT HERE FIRST — client details, content and photos
+   ===================================================================== */
+const LOGO = "__LOGO__";   // embedded logo. To swap: use a file path, e.g. "logo.png"
+
+const CONFIG = {
+  phone: "916283352623",   // country code + number, no "+" or spaces
+  mapQuery: "Incognito Gaming 1st Floor SCO 62-63 Sector 17A Chandigarh",
+  maxPlayers: 10
+};
+
+/* REAL PHOTOS: the site ships with cinematic placeholder artwork. To use the lounge's own photos,
+   add them here (file path or link) — they automatically get the same dark, cinematic styling.
+   Keys: rig, operator, pad, keys, arena, headset, couch.   Example: PHOTOS.rig = "photos/main-floor.jpg"; */
+const PHOTOS = {};
+
+const marqueeWords = ["Play", "Chill", "Compete", "Stay Incognito"];
+
+const pillars = [   // img = which picture to show
+  { img: "pad",   title: "Play",    text: "Big-screen energy, immersive gameplay and an atmosphere that keeps you in the zone." },
+  { img: "couch", title: "Chill",   text: "Escape the everyday. Settle in with your people and make every session count." },
+  { img: "keys",  title: "Compete", text: "Challenge your friends, chase the win and turn a casual match into a rivalry." }
+];
+
+const styles = [
+  { title: "Action / Adventure", line: "Go beyond.",       img: "operator" },
+  { title: "Competitive",        line: "Own the arena.",   img: "arena" },
+  { title: "Multiplayer",        line: "Squad goals.",     img: "couch" },
+  { title: "Explore / Discover", line: "Find your world.", img: "headset" }
+];
+
+const gallery = [   // cls controls the size of each tile (t1 big ... t5)
+  { img: "rig",      cap: "Late-night session", cls: "t1" },
+  { img: "operator", cap: "Stay incognito",     cls: "t2" },
+  { img: "keys",     cap: "Precision",          cls: "t3" },
+  { img: "headset",  cap: "Sound on",           cls: "t4" },
+  { img: "pad",      cap: "In control",         cls: "t5" }
+];
+
+/* =====================================================================
+   PLACEHOLDER KEY ART — cinematic scenes drawn in code (works offline)
+   ===================================================================== */
+const art = (() => {
+  const O = "#f07818", B = "#2b6cff";
+  let seed = 3; const rnd = () => (seed = (seed * 9301 + 49297) % 233280) / 233280;
+  const uri = (defs, body) => "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1200" viewBox="0 0 1200 1200"><defs>${defs}<radialGradient id="vig" cx=".5" cy=".5" r=".75"><stop offset=".45" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".85"/></radialGradient></defs>${body}<rect width="1200" height="1200" fill="url(#vig)"/></svg>`);
+  const rg = (id, c, a = 1) => `<radialGradient id="${id}"><stop offset="0" stop-color="${c}" stop-opacity="${a}"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></radialGradient>`;
+  const lg = (id, st, x2 = 0, y2 = 1) => `<linearGradient id="${id}" x1="0" y1="0" x2="${x2}" y2="${y2}">${st.map(s => `<stop offset="${s[0]}" stop-color="${s[1]}" stop-opacity="${s[2] === undefined ? 1 : s[2]}"/>`).join("")}</linearGradient>`;
+  const gl = (id, x, y, r, o = 1) => `<circle cx="${x}" cy="${y}" r="${r}" fill="url(#${id})" opacity="${o}"/>`;
+  const bokeh = (n, cols, y0, y1) => Array.from({ length: n }, () => { const c = cols[(rnd() * cols.length) | 0], r = 14 + rnd() * 46, x = (rnd() * 1200) | 0, y = (y0 + rnd() * (y1 - y0)) | 0; return `<circle cx="${x}" cy="${y}" r="${r | 0}" fill="${c}" opacity="${(.05 + rnd() * .1).toFixed(2)}"/><circle cx="${x}" cy="${y}" r="${r | 0}" fill="none" stroke="${c}" stroke-width="2" opacity="${(.15 + rnd() * .2).toFixed(2)}"/>`; }).join("");
+  const bgR = lg("bg", [[0, "#06070b"], [1, "#0c090a"]]) , bgRect = `<rect width="1200" height="1200" fill="url(#bg)"/>`;
+
+  const rig = () => { seed = 4; return uri(bgR + rg("go", O, .6) + rg("gb", B, .4) + lg("scr", [[0, "#1d2a78"], [.55, "#d1480d"], [1, "#ffb23e"]]) + lg("bm", [[0, O, .22], [1, O, 0]]) + lg("desk", [[0, "#2a1405"], [1, "#07080c"]]),
+    `${bgRect}${gl("gb", 250, 300, 520)}${gl("go", 840, 520, 640)}
+    <polygon points="120,0 260,0 760,980 420,980" fill="url(#bm)"/><polygon points="360,0 440,0 1000,980 820,980" fill="url(#bm)" opacity=".6"/>${bokeh(14, [O, B, "#ffb23e"], 120, 760)}
+    <rect x="500" y="290" width="680" height="380" rx="16" fill="#040508" stroke="#fff" stroke-opacity=".12" stroke-width="3"/><rect x="518" y="308" width="644" height="344" fill="url(#scr)"/>
+    <circle cx="880" cy="520" r="74" fill="#ffe2a8" opacity=".9"/><polygon points="518,652 518,560 600,500 680,570 760,530 860,600 960,520 1060,590 1162,540 1162,652" fill="#14091c"/>
+    <g fill="#0a0612">${Array.from({ length: 12 }, (_, i) => `<rect x="${540 + i * 52}" y="${580 + ((i * 37) % 50)}" width="30" height="${72 - ((i * 37) % 50)}"/>`).join("")}</g>
+    <circle cx="760" cy="440" r="26" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="3"/><path d="M760 400v26M760 454v26M720 440h26M774 440h26" stroke="#fff" stroke-opacity=".7" stroke-width="3"/>
+    <rect x="540" y="622" width="170" height="8" fill="#000" opacity=".5"/><rect x="540" y="622" width="120" height="8" fill="#fff" opacity=".85"/><polygon points="518,308 700,308 560,652 518,652" fill="#fff" opacity=".045"/><rect x="840" y="670" width="44" height="90" fill="#0a0b10"/>
+    <rect y="860" width="1200" height="340" fill="url(#desk)"/><rect y="858" width="1200" height="3" fill="${O}" opacity=".7"/><polygon points="470,880 1010,880 1060,950 420,950" fill="#0a0b10"/><rect x="440" y="946" width="600" height="5" fill="${O}" opacity=".9"/>
+    <path d="M600 1200Q610 940 740 888Q790 868 860 868Q930 868 980 888Q1110 940 1120 1200Z" fill="#030406"/><ellipse cx="860" cy="780" rx="68" ry="86" fill="#030406"/>
+    <path d="M786 770Q860 670 934 770" fill="none" stroke="#0c0e14" stroke-width="16"/><ellipse cx="786" cy="800" rx="17" ry="36" fill="#07080d"/><ellipse cx="934" cy="800" rx="17" ry="36" fill="#07080d"/>
+    <path d="M792 740Q860 690 928 740M740 888Q790 868 860 868Q930 868 980 888" fill="none" stroke="${O}" stroke-opacity=".55" stroke-width="3"/>`); };
+
+  const operator = () => { seed = 8; return uri(bgR + rg("go", O, .55) + rg("gc", B, .35) + rg("gw", "#ffffff", .55) + lg("hd", [[0, "#1d2029"], [.5, "#0c0d12"], [1, "#050608"]], 1, 1) + lg("fog", [[0, "#fff", 0], [1, "#fff", .12]]),
+    `${bgRect}${gl("gc", 260, 420, 480)}${gl("go", 900, 520, 560)}${bokeh(10, [O, B], 80, 700)}
+    <path d="M150 1200Q170 900 420 830L780 830Q1030 900 1050 1200Z" fill="url(#hd)"/><path d="M400 870Q300 560 440 380Q520 266 600 258Q680 266 760 380Q900 560 800 870Q700 810 600 810Q500 810 400 870Z" fill="url(#hd)"/>
+    <ellipse cx="600" cy="580" rx="160" ry="206" fill="#020203"/>
+    <path d="M420 700Q320 520 440 380" fill="none" stroke="${O}" stroke-width="5" stroke-opacity=".9"/><path d="M780 700Q880 520 760 380" fill="none" stroke="#dfe8ff" stroke-width="4" stroke-opacity=".6"/>
+    <path d="M200 1000Q210 900 420 830" fill="none" stroke="${O}" stroke-opacity=".6" stroke-width="4"/><path d="M1000 1000Q990 900 780 830" fill="none" stroke="#dfe8ff" stroke-opacity=".4" stroke-width="4"/>
+    ${gl("gw", 540, 560, 70, .6)}${gl("gw", 664, 560, 70, .6)}<path d="M488 540L578 560L570 582L494 564Z" fill="#fff"/><path d="M712 540L622 560L630 582L706 564Z" fill="#fff"/>
+    <path d="M520 700Q600 730 680 700" fill="none" stroke="#1a1c24" stroke-width="5" stroke-linecap="round"/><path d="M560 830L548 1010M640 830L652 1010" stroke="${O}" stroke-opacity=".7" stroke-width="4"/><rect y="780" width="1200" height="420" fill="url(#fog)"/>`); };
+
+  const pad = () => { seed = 6; return uri(bgR + rg("go", O, .6) + rg("gc", B, .4) + lg("body", [[0, "#343845"], [.5, "#12141a"], [1, "#050608"]]) + rg("st", "#4a4f60", 1) + rg("bo", O, .9) + rg("bc", "#36e2ff", .9),
+    `${bgRect}${gl("gc", 220, 280, 520)}${gl("go", 900, 780, 600)}${bokeh(16, [O, B, "#ffb23e"], 100, 1000)}
+    <g transform="translate(600 620) rotate(-9) scale(3.7)"><path d="M-130 -60Q-170 -60 -182 -10L-198 66Q-206 112 -166 112Q-140 112 -124 80L-102 40H102L124 80Q140 112 166 112Q206 112 198 66L182 -10Q170 -60 130 -60Z" fill="url(#body)" stroke="#fff" stroke-opacity=".16" stroke-width="1.4"/>
+    <rect x="-120" y="-82" width="70" height="26" rx="12" fill="#14161c" stroke="${O}" stroke-opacity=".8" stroke-width="1.5"/><rect x="50" y="-82" width="70" height="26" rx="12" fill="#14161c" stroke="${O}" stroke-opacity=".8" stroke-width="1.5"/>
+    <circle cx="-92" cy="-4" r="30" fill="#050608"/><circle cx="-92" cy="-4" r="20" fill="url(#st)"/><circle cx="52" cy="40" r="30" fill="#050608"/><circle cx="52" cy="40" r="20" fill="url(#st)"/>
+    <rect x="-76" y="30" width="48" height="16" rx="4" fill="#050608"/><rect x="-60" y="14" width="16" height="48" rx="4" fill="#050608"/>
+    ${[[96, -30, "bo"], [96, 14, "bc"], [74, -8, "bo"], [118, -8, "bc"]].map(b => `<circle cx="${b[0]}" cy="${b[1]}" r="20" fill="url(#${b[2]})"/><circle cx="${b[0]}" cy="${b[1]}" r="11" fill="#07080c" stroke="#fff" stroke-opacity=".25" stroke-width="1"/>`).join("")}
+    <circle cx="0" cy="-12" r="7" fill="${O}"/><path d="M-130 -58Q-80 -80 0 -70" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="2"/></g>
+    <polygon points="200,260 520,200 380,520" fill="#fff" opacity=".035"/>`); };
+
+  const keys = () => { seed = 9; let k = ""; for (let r = 0; r < 5; r++) for (let c = 0; c < 13; c++) { const hot = r === 1 && c >= 2 && c <= 4 || (r === 2 && c >= 1 && c <= 3 && false); k += `<g transform="translate(${c * 84 + (r % 2) * 12} ${r * 76})"><rect width="74" height="66" rx="12" fill="url(#key)"/><rect x="3" y="3" width="68" height="6" rx="3" fill="#fff" opacity="${hot ? .05 : .1}"/>${hot ? `<rect width="74" height="66" rx="12" fill="${O}" opacity=".3"/><rect x="26" y="28" width="22" height="5" rx="2" fill="${O}"/>` : `<rect x="28" y="30" width="18" height="4" rx="2" fill="#fff" opacity=".12"/>`}</g>`; }
+    return uri(bgR + rg("go", O, .65) + rg("gc", B, .4) + lg("key", [[0, "#2d303b"], [1, "#07080b"]]) + lg("ug", [[0, O], [.5, "#ffb23e"], [1, "#ff4d2e"]], 1, 0),
+    `${bgRect}${gl("gc", 980, 220, 520)}${gl("go", 420, 700, 700)}${bokeh(12, [O, B], 80, 500)}
+    <g transform="translate(80 560) rotate(-17) skewX(-22)"><rect x="-26" y="-26" width="1156" height="440" rx="30" fill="url(#ug)" opacity=".85"/>${k}</g><rect x="0" y="880" width="1200" height="320" fill="#000" opacity=".35"/>`); };
+
+  const arena = () => { seed = 2; let crowd = ""; [[780, 34, "#050507"], [870, 46, "#040406"], [980, 62, "#030304"], [1110, 86, "#020203"]].forEach((row, ri) => { for (let x = -30 + rnd() * 30; x < 1250; x += row[1] * 2.1) { const cx = (x + rnd() * 12) | 0, s = row[1] * (.92 + rnd() * .16); crowd += `<ellipse cx="${cx}" cy="${(row[0] + s * 1.15) | 0}" rx="${(s * 1.05) | 0}" ry="${(s * .85) | 0}" fill="${row[2]}"/><circle cx="${cx}" cy="${row[0]}" r="${(s * .52) | 0}" fill="${row[2]}"/>${ri < 2 ? `<path d="M${cx - (s * .5) | 0} ${row[0] - 4}Q${cx} ${(row[0] - s * .75) | 0} ${cx + (s * .5) | 0} ${row[0] - 4}" fill="none" stroke="${ri ? B : O}" stroke-opacity=".28" stroke-width="2"/>` : ""}`; } });
+    const beams = [200, 360, 520, 680, 840, 1000].map((x, i) => `<polygon points="${x - 12},112 ${x + 12},112 ${x + (i % 2 ? 190 : -190) + 150},860 ${x + (i % 2 ? 190 : -190) - 150},860" fill="url(#${i % 2 ? "b2" : "b1"})"/><circle cx="${x}" cy="112" r="14" fill="#fff"/>`).join("");
+    return uri(lg("bg", [[0, "#05060c"], [1, "#0a0709"]]) + rg("go", O, .65) + rg("gc", B, .5) + lg("scr", [[0, "#fff7e6"], [1, "#f59e0b"]]) + lg("b1", [[0, O, .42], [1, O, 0]]) + lg("b2", [[0, "#4d8dff", .42], [1, "#4d8dff", 0]]),
+    `${bgRect}${gl("gc", 300, 420, 520)}${gl("go", 840, 420, 560)}<rect x="130" y="88" width="940" height="22" fill="#12141b"/>${beams}
+    <rect x="330" y="240" width="540" height="300" fill="url(#scr)"/><rect x="330" y="240" width="540" height="300" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="3"/>
+    <text x="600" y="412" text-anchor="middle" font-family="Arial Black,Impact,sans-serif" font-size="56" fill="#1a0d02" opacity=".85">FINAL ROUND</text><rect x="470" y="440" width="260" height="6" fill="#1a0d02" opacity=".5"/>
+    <rect y="560" width="1200" height="260" fill="#fff" opacity=".035"/>${crowd}`); };
+
+  const headset = () => { seed = 12; const cup = x => `<ellipse cx="${x}" cy="830" rx="132" ry="186" fill="#06070a"/><ellipse cx="${x}" cy="826" rx="114" ry="168" fill="url(#cup)"/><ellipse cx="${x}" cy="826" rx="84" ry="128" fill="none" stroke="${O}" stroke-width="5" stroke-opacity=".9"/><ellipse cx="${x}" cy="826" rx="60" ry="96" fill="#07080c"/><circle cx="${x}" cy="826" r="40" fill="url(#bo)"/><circle cx="${x}" cy="826" r="12" fill="${O}"/>`;
+    return uri(bgR + rg("go", O, .55) + rg("gc", B, .4) + rg("bo", O, .7) + `<radialGradient id="cup" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="#3d414f"/><stop offset=".6" stop-color="#13151b"/><stop offset="1" stop-color="#050608"/></radialGradient>`,
+    `${bgRect}${gl("gc", 220, 260, 520)}${gl("go", 940, 840, 600)}${bokeh(12, [O, B], 100, 700)}
+    <path d="M300 700Q300 260 600 260Q900 260 900 700" fill="none" stroke="#0b0c11" stroke-width="70" stroke-linecap="round"/><path d="M312 700Q312 282 600 282Q888 282 888 700" fill="none" stroke="#fff" stroke-opacity=".13" stroke-width="4"/><path d="M600 262V300" stroke="${O}" stroke-width="6"/>
+    ${cup(300)}${cup(900)}<path d="M200 960Q170 1090 360 1110" fill="none" stroke="#0b0c11" stroke-width="20" stroke-linecap="round"/><ellipse cx="380" cy="1110" rx="40" ry="20" fill="#0b0c11" stroke="${O}" stroke-opacity=".8" stroke-width="3"/>
+    <path d="M200 700Q220 640 300 640" fill="none" stroke="${O}" stroke-opacity=".6" stroke-width="3"/>`); };
+
+  const couch = () => { seed = 14; return uri(bgR + rg("gt", B, .65) + rg("go", O, .5) + lg("tv", [[0, "#a9ccff"], [1, "#2b4fd8"]]) + lg("cone", [[0, B, .3], [1, B, 0]]),
+    `${bgRect}${gl("gt", 600, 400, 640)}${gl("go", 130, 560, 300)}${bokeh(14, ["#ffb23e", O], 40, 260)}
+    <polygon points="310,570 890,570 1200,1200 0,1200" fill="url(#cone)"/>
+    <rect x="304" y="244" width="592" height="332" fill="#04050a" stroke="#fff" stroke-opacity=".14" stroke-width="3"/><rect x="318" y="258" width="564" height="304" fill="url(#tv)"/><circle cx="740" cy="360" r="40" fill="#e9f1ff" opacity=".9"/>
+    <polygon points="318,562 318,470 420,400 520,480 620,420 740,500 860,430 882,450 882,562" fill="#0d1a5e"/><rect x="190" y="600" width="820" height="14" fill="#0a0b10"/>
+    <rect x="124" y="470" width="14" height="130" fill="#0a0b10"/><path d="M90 470L172 470L150 400H112Z" fill="#ffd9a1"/>
+    <path d="M110 1200V880Q110 790 200 790H1000Q1090 790 1090 880V1200Z" fill="#090a0f"/><path d="M200 790H1000" stroke="${B}" stroke-opacity=".5" stroke-width="3"/>
+    <ellipse cx="500" cy="900" rx="130" ry="100" fill="#030304"/><circle cx="500" cy="770" r="56" fill="#030304"/><ellipse cx="720" cy="890" rx="136" ry="104" fill="#030304"/><circle cx="720" cy="758" r="58" fill="#030304"/>
+    <path d="M446 760Q500 700 554 760M664 748Q720 686 776 748" fill="none" stroke="${B}" stroke-opacity=".55" stroke-width="3"/>
+    <rect x="50" y="940" width="140" height="260" rx="40" fill="#07080c"/><rect x="1010" y="940" width="140" height="260" rx="40" fill="#07080c"/>`); };
+
+  return { rig, operator, pad, keys, arena, headset, couch };
+})();
+
+/* =====================================================================
+   SITE LOGIC — you shouldn't need to edit below this line
+   ===================================================================== */
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const src = k => PHOTOS[k] || art[k]();
+const wa = t => `https://wa.me/${CONFIG.phone}?text=${encodeURIComponent(t)}`;
+const fine = matchMedia("(hover:hover) and (pointer:fine)").matches;
+
+$$(".brand-logo").forEach(i => i.src = LOGO);
+$("#heroImg").src = src("rig"); $("#crowdImg").src = src("arena"); $("#bookImg").src = src("arena");
+$("#dir").href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(CONFIG.mapQuery);
+$("#waLink").href = wa("Hi Incognito Gaming! I'd like to enquire about a gaming session.");
+$("#track").innerHTML = [0, 1, 2, 3].map(() => marqueeWords.map(w => `<span>${w}</span><b>✦</b>`).join("")).join("");
+
+// Pillars (hover / tap to expand)
+$("#pillars").innerHTML = pillars.map((p, i) => `<article class="pillar${i ? "" : " active"}" tabindex="0"><img src="${src(p.img)}" alt="${p.title}"><span class="p-no">0${i + 1}</span><span class="p-vert">${p.title}</span><div class="p-body"><i></i><h3>${p.title}</h3><p>${p.text}</p></div></article>`).join("");
+const pl = $$(".pillar"), setP = el => pl.forEach(p => p.classList.toggle("active", p === el));
+pl.forEach(p => { p.addEventListener("mouseenter", () => fine && setP(p)); p.addEventListener("click", () => setP(p)); p.addEventListener("focus", () => setP(p)); });
+
+// Playstyles list + preview
+$("#styleList").innerHTML = styles.map((s, i) => `<li class="${i ? "" : "active"}" tabindex="0"><span class="n">0${i + 1}</span><div class="txt"><h3>${s.title}</h3><p>${s.line}</p></div><span class="ar">→</span></li>`).join("");
+$("#styleView").innerHTML = styles.map((s, i) => `<img class="${i ? "" : "active"}" src="${src(s.img)}" alt="${s.title}">`).join("");
+const sl = $$("#styleList li"), si = $$("#styleView img");
+const setS = i => { sl.forEach((l, n) => l.classList.toggle("active", n === i)); si.forEach((m, n) => m.classList.toggle("active", n === i)); };
+sl.forEach((l, i) => { l.addEventListener("mouseenter", () => fine && setS(i)); l.addEventListener("click", () => setS(i)); l.addEventListener("focus", () => setS(i)); });
+if (innerWidth <= 960) sl.forEach((l, i) => { const t = document.createElement("img"); t.className = "style-thumb"; t.src = src(styles[i].img); t.alt = ""; l.appendChild(t); });
+
+// Gallery + lightbox
+$("#gal").innerHTML = gallery.map(g => `<div class="tile ${g.cls}" data-cap="${g.cap}"><img src="${src(g.img)}" alt="${g.cap}"></div>`).join("");
+const lb = $("#lightbox");
+$("#gal").addEventListener("click", e => { const t = e.target.closest(".tile"); if (!t) return; $("img", lb).src = $("img", t).src; lb.classList.add("show"); });
+lb.addEventListener("click", () => lb.classList.remove("show"));
+addEventListener("keydown", e => { if (e.key === "Escape") lb.classList.remove("show"); });
+
+// Booking form -> WhatsApp
+$("#fp").innerHTML = Array.from({ length: CONFIG.maxPlayers }, (_, i) => `<option value="${i + 1}">${i + 1} player${i ? "s" : ""}</option>`).join("");
+$("#fd").min = new Date().toISOString().split("T")[0];
+$("#form").addEventListener("submit", e => {
+  e.preventDefault(); const g = $("#fg").value.trim();
+  window.open(wa(`Hi Incognito Gaming! I'd like to book a gaming session.\nName: ${$("#fn").value}\nDate: ${$("#fd").value}\nTime: ${$("#ft").value}\nPlayers: ${$("#fp").value}${g ? "\nGame/Platform: " + g : ""}`), "_blank");
+});
+
+// Header: hide on scroll down, show on scroll up; progress line; active link
+const hdr = $("#hdr"), links = $("#links"); let lastY = 0;
+function onScroll() {
+  const y = scrollY, m = document.documentElement.scrollHeight - innerHeight;
+  hdr.classList.toggle("solid-bg", y > 40);
+  hdr.classList.toggle("hide", y > lastY && y > 320 && !links.classList.contains("open")); lastY = y;
+  $("#prog").style.transform = `scaleX(${m > 0 ? y / m : 0})`;
+}
+addEventListener("scroll", onScroll, { passive: true }); onScroll();
+new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) $$("#links a").forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + e.target.id)); }), { rootMargin: "-45% 0px -50% 0px" }).observe;
+const secObs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) $$("#links a").forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + e.target.id)); }), { rootMargin: "-45% 0px -50% 0px" });
+$$("main section[id]").forEach(s => secObs.observe(s));
+
+// Scroll reveal
+const rev = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); rev.unobserve(e.target); } }), { threshold: .12 });
+$$("[data-r]").forEach(el => rev.observe(el));
+
+// Mobile menu
+$("#burger").addEventListener("click", () => links.classList.toggle("open"));
+$$("#links a").forEach(a => a.addEventListener("click", () => links.classList.remove("open")));
+
+// Hero: spotlight follows the cursor + gentle parallax (desktop)
+if (fine) {
+  const hero = $("#home"), spot = $("#spot"), art_ = $("#heroArt"); let tx = 70, ty = 45, cx = 70, cy = 45;
+  hero.addEventListener("pointermove", e => { const r = hero.getBoundingClientRect(); tx = (e.clientX - r.left) / r.width * 100; ty = (e.clientY - r.top) / r.height * 100; art_.style.translate = `${-(tx - 50) * .25}px ${-(ty - 50) * .25}px`; });
+  (function loop() { cx += (tx - cx) * .08; cy += (ty - cy) * .08; spot.style.setProperty("--mx", cx + "%"); spot.style.setProperty("--my", cy + "%"); requestAnimationFrame(loop); })();
+}
+</script>
+</body>
+</html>
